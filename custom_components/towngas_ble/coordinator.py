@@ -88,6 +88,7 @@ class TowngasBLECoordinator(DataUpdateCoordinator[TowngasReading]):
         if self._address:
             self._watch_address()
             self._consider_cached_advertisement()
+        self.async_update_listeners()
         _LOGGER.debug("Continuous advertisement listener started; automatic interval=%ds", self._interval_seconds)
 
     @callback
