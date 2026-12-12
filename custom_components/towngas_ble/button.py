@@ -32,4 +32,9 @@ class TowngasReadNowButton(TowngasEntity, ButtonEntity):
 
     async def async_press(self) -> None:
         """Trigger a refresh."""
-        await self.coordinator.async_request_refresh()
+        await self.coordinator.async_request_manual_read()
+
+    @property
+    def available(self) -> bool:
+        """Allow queuing the first read before a meter has ever replied."""
+        return not self.coordinator._stopped
