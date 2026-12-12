@@ -26,6 +26,9 @@ class BaseCoordinator:
         self.last_update_success = True
         self.update_interval = kwargs['update_interval']
 
+    def async_update_listeners(self):
+        self.notified = True
+
     def async_set_updated_data(self, reading):
         self.data = reading
         self.last_update_success = True
@@ -83,6 +86,7 @@ class ScheduleTests(unittest.IsolatedAsyncioTestCase):
     async def test_setup_without_meter_keeps_subscriptions_and_no_read(self):
         await self.c.async_restore();self.c.async_start()
         self.assertIsNone(self.c.data);self.assertIsNone(self.c._task)
+        self.assertTrue(self.c.notified)
         self.bt.async_register_callback.assert_called_once()
         self.bt.async_register_advertisement_callback.assert_called_once()
 
