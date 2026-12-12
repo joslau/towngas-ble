@@ -1,0 +1,73 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add Towngas BLE Meter",
+        "description": "Enter the 10-digit MSID printed on your gas meter reader.",
+        "data": {
+          "msid": "Meter Serial ID (MSID)",
+          "unit": "Gas Unit",
+          "poll_interval_hours": "Auto-poll interval (hours, 0 = manual/automation only)"
+        }
+      },
+      "bluetooth_confirm": {
+        "title": "Confirm Towngas BLE Meter",
+        "description": "Discovered Towngas BLE meter MSID={msid}.",
+        "data": {
+          "unit": "Gas Unit",
+          "poll_interval_hours": "Auto-poll interval (hours, 0 = manual/automation only)"
+        }
+      }
+    },
+    "error": {
+      "invalid_msid": "MSID must be a 10-digit number (e.g. 0000000000)."
+    },
+    "abort": {
+      "already_configured": "This gas meter is already configured.",
+      "not_supported": "Device is not a supported Towngas BLE meter."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Towngas BLE Options",
+        "data": {
+          "unit": "Gas Unit",
+          "poll_interval_hours": "Auto-poll interval (hours, 0 = manual/automation only)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "gas_reading": {
+        "name": "Gas Reading"
+      },
+      "meter_time": {
+        "name": "Meter Time"
+      },
+      "last_poll": {
+        "name": "Last Poll"
+      }
+    },
+    "binary_sensor": {
+      "battery_low": {
+        "name": "Battery Low"
+      },
+      "tamper": {
+        "name": "Tamper"
+      },
+      "leak_alert": {
+        "name": "Leak Alert"
+      },
+      "valve_fault": {
+        "name": "Valve Fault"
+      }
+    },
+    "button": {
+      "read_now": {
+        "name": "Read Now"
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+"""Constants for the Towngas BLE Meter integration."""
+
+DOMAIN = "towngas_ble"
+
+SERVICE_UUID = "0000fe60-0000-1000-8000-00805f9b34fb"
+WRITE_CHAR_UUID = "0000ff01-0000-1000-8000-00805f9b34fb"
+NOTIFY_CHAR_UUID = "0000ff02-0000-1000-8000-00805f9b34fb"
+
+CONF_MSID = "msid"
+CONF_UNIT = "unit"
+CONF_POLL_INTERVAL_HOURS = "poll_interval_hours"
+
+DEFAULT_UNIT = "m³"
+SUPPORTED_UNITS = ["m³", "CCF", "ft³"]
+DEFAULT_POLL_INTERVAL_HOURS = 24

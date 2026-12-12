@@ -1,0 +1,73 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "新增煤氣 BLE 讀錶器",
+        "description": "請輸入煤氣錶智能讀錶器上的 10 位數字編號（MSID）。",
+        "data": {
+          "msid": "煤氣錶編號 (MSID)",
+          "unit": "顯示單位",
+          "poll_interval_hours": "自動讀取間隔（小時，設為 0 則只由自動化／按鈕觸發）"
+        }
+      },
+      "bluetooth_confirm": {
+        "title": "確認煤氣 BLE 讀錶器",
+        "description": "偵測到煤氣藍牙讀錶器 MSID={msid}。",
+        "data": {
+          "unit": "顯示單位",
+          "poll_interval_hours": "自動讀取間隔（小時，設為 0 則只由自動化／按鈕觸發）"
+        }
+      }
+    },
+    "error": {
+      "invalid_msid": "MSID 必須為 10 位數字（例如 0000000000）。"
+    },
+    "abort": {
+      "already_configured": "此煤氣錶已完成設定。",
+      "not_supported": "不支援的藍牙裝置。"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "煤氣 BLE 讀錶器選項",
+        "data": {
+          "unit": "顯示單位",
+          "poll_interval_hours": "自動讀取間隔（小時，設為 0 則只由自動化／按鈕觸發）"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "gas_reading": {
+        "name": "煤氣度數"
+      },
+      "meter_time": {
+        "name": "錶內時間"
+      },
+      "last_poll": {
+        "name": "上次讀取時間"
+      }
+    },
+    "binary_sensor": {
+      "battery_low": {
+        "name": "電量低"
+      },
+      "tamper": {
+        "name": "防拆警示"
+      },
+      "leak_alert": {
+        "name": "漏氣警報"
+      },
+      "valve_fault": {
+        "name": "閥門故障"
+      }
+    },
+    "button": {
+      "read_now": {
+        "name": "立即讀錶"
+      }
+    }
+  }
+}

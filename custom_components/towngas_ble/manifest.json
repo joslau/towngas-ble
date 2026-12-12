@@ -1,0 +1,24 @@
+{
+  "domain": "towngas_ble",
+  "name": "Towngas BLE Meter",
+  "bluetooth": [
+    {
+      "local_name": "MSID=*",
+      "connectable": true
+    },
+    {
+      "service_uuid": "0000fe60-0000-1000-8000-00805f9b34fb",
+      "connectable": true
+    }
+  ],
+  "codeowners": [],
+  "config_flow": true,
+  "dependencies": ["bluetooth"],
+  "documentation": "https://www.home-assistant.io/",
+  "iot_class": "local_polling",
+  "requirements": [
+    "bleak>=0.21.0",
+    "bleak-retry-connector>=3.4.0"
+  ],
+  "version": "1.0.0"
+}
